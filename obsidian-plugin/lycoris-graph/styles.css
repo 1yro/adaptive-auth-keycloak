@@ -1,0 +1,192 @@
+.lycoris {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.lycoris-bar,
+.lycoris-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lycoris-slider {
+  flex: 1;
+  min-width: 120px;
+}
+
+.lycoris-summary,
+.lycoris-info {
+  color: var(--text-muted, #777);
+  font-size: 13px;
+}
+
+.lycoris-info {
+  min-height: 3em;
+}
+
+.lycoris-stage {
+  flex: 1;
+  min-height: 320px;
+}
+
+.lycoris-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lycoris-edge {
+  transition: opacity 0.15s;
+}
+
+.lycoris-line {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.lycoris-stem .lycoris-line {
+  stroke: #4a7a1f;
+  stroke-width: 5;
+}
+
+.lycoris-bundle .lycoris-line {
+  stroke: #c4623a;
+  stroke-width: 1.1;
+}
+
+.lycoris-stamen .lycoris-line {
+  stroke: #e23b45;
+  stroke-width: 1.7;
+}
+
+.lycoris-petal .lycoris-line {
+  fill: #e23b45;
+  fill-opacity: 0.17;
+  stroke: #b02a33;
+  stroke-width: 1;
+}
+
+.lycoris-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 7;
+  pointer-events: stroke;
+}
+
+.lycoris-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s;
+}
+
+.lycoris-target {
+  fill: transparent;
+}
+
+.lycoris-node:focus-visible .lycoris-target {
+  stroke: var(--text-normal, #222);
+  stroke-width: 1.5;
+}
+
+.lycoris-edge.is-dimmed {
+  opacity: 0.07;
+}
+
+.lycoris-node.is-dimmed {
+  opacity: 0.18;
+}
+
+.lycoris-edge.is-hidden,
+.lycoris-node.is-hidden {
+  display: none;
+}
+
+.lycoris-label {
+  fill: var(--text-normal, #222);
+  stroke: var(--background-primary, #fff);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.lycoris-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.lycoris-chip[aria-pressed='true'] {
+  outline: 2px solid var(--text-accent, #7852ee);
+}
+
+.lycoris-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.lycoris-sway {
+  transform-origin: 352px 596px;
+  animation: lycoris-sway 9s ease-in-out infinite;
+}
+
+/* Immobile pendant le survol, pour viser les points. */
+.lycoris-svg:hover .lycoris-sway {
+  animation-play-state: paused;
+}
+
+.lycoris-edge.is-new:not(.lycoris-petal) .lycoris-line {
+  stroke-dasharray: 1;
+  animation: lycoris-draw 1.8s ease-out both;
+}
+
+.lycoris-edge.is-new.lycoris-petal {
+  animation: lycoris-appear 1.8s ease-out;
+}
+
+.lycoris.is-still .lycoris-sway,
+.lycoris.is-still .lycoris-edge,
+.lycoris.is-still .lycoris-line {
+  animation: none;
+}
+
+@keyframes lycoris-sway {
+  0%,
+  100% {
+    transform: rotate(-0.7deg);
+  }
+  50% {
+    transform: rotate(0.7deg);
+  }
+}
+
+@keyframes lycoris-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lycoris-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lycoris-sway,
+  .lycoris-edge,
+  .lycoris-line {
+    animation: none !important;
+  }
+}

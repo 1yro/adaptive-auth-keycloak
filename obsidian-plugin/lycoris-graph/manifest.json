@@ -1,0 +1,9 @@
+{
+  "id": "lycoris-graph",
+  "name": "Lycoris",
+  "version": "0.1.0",
+  "minAppVersion": "1.13.7",
+  "description": "Dessine les notes du coffre et leurs liens réels sous la forme d'un lycoris. Lecture seule, sans réseau.",
+  "author": "Projet authentification adaptative",
+  "isDesktopOnly": true
+}
