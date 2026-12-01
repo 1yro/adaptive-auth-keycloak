@@ -1,6 +1,6 @@
 # Architecture cible
 
-Statut : **acceptée** le 2026-12-01 ([[ADR-001 Intégration par SPI et moteur externe]]). Faisabilité vérifiée sur documentation et sources Keycloak 26.8.2, pas encore à l'exécution.
+Statut : **acceptée** le 2026-12-01 ([[ADR-001 Intégration par SPI et moteur externe]]). Faisabilité vérifiée sur documentation et sources Keycloak 26.8.2, puis par un prototype exécuté ([[Prototype des extensions Keycloak]]) ; l'appel au moteur reste à construire.
 
 ## Composants
 
@@ -45,11 +45,14 @@ La décision passe entre étapes par les notes de session d'authentification (`s
 2. **ConditionalAuthenticator « niveau de risque »**.
 3. **EventListenerProvider** : transmet les échecs de connexion au moteur. Indispensable, car l'authenticator placé après le mot de passe ne voit pas les mots de passe erronés. L'émission de `LOGIN_ERROR` sur mot de passe faux reste à vérifier à l'exécution.
 
-## Contrat moteur (brouillon)
+## Contrat moteur (implémenté, voir [[Constats du moteur de risque]])
 
-- `POST /v1/evaluate` : identifiant interne, IP, user-agent, jeton d'appareil, horodatage ; réponse : `level`, `score`, `signals[]` (identifiant, points, raison), `policy_version`.
-- `POST /v1/events` : succès ou échec de connexion.
-- Authentification par jeton de service ; délai maximal court (500 ms, hypothèse) ; échec => niveau « élevé » ([[ADR-004 Politique de risque et mode dégradé]]).
+Jeton de service obligatoire (`Authorization: Bearer`), service non publié sur l'hôte, pas de documentation interactive, corps limité à 16 Kio, champs inconnus refusés.
+
+- `POST /v1/evaluate` : `username`, `ip`, `user_agent`, `device_token`, `timestamp` (tous facultatifs) ; réponse : `level`, `score`, `signals[]` (identifiant, nom, déclenché, points, disponible, raison), `cold_start`, `floor_applied`, `policy_version`, `evaluated_in_ms`.
+- `POST /v1/events` : `type` = `success` (compte obligatoire, après authentification complète) ou `failure`, mêmes champs.
+- `POST /v1/devices/revoke`, `POST /v1/maintenance/purge`, `GET /v1/policy`, `GET /health` (sans jeton).
+- Délai maximal côté Keycloak : 500 ms (hypothèse, à mesurer) ; échec ou réponse invalide => niveau « élevé » ([[ADR-004 Politique de risque et mode dégradé]]).
 
 ## Options d'intégration comparées
 

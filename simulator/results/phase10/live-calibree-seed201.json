@@ -1,0 +1,1 @@
+{"events": 10180, "evaluations": 7911, "duration_s": 73.3, "round_trip_ms": {"n": 7911, "median": 4.78, "p95": 6.72, "p99": 8.21, "max": 30.21, "mean": 4.99}, "server_ms": {"n": 7911, "median": 3.26, "p95": 4.57, "p99": 5.52, "max": 28.52, "mean": 3.4}}

@@ -1,6 +1,6 @@
 # Moteur de risque
 
-Statut : **spécification initiale**. Tous les poids et seuils sont des **hypothèses** à évaluer. Le score (0 à 100) est une somme heuristique bornée, **pas une probabilité**.
+Statut : **implémentée** dans `risk-engine/` et branchée à Keycloak (2026-12-01, [[Constats du moteur de risque]], [[Intégration Keycloak et moteur de risque]]). Tous les poids et seuils sont des **hypothèses** à évaluer. Le score (0 à 100) est une somme heuristique bornée, **pas une probabilité**.
 
 ## Signaux
 
@@ -44,3 +44,15 @@ Poids, seuils et fenêtres dans un fichier versionné ; chaque décision enregis
 ## Limites du modèle
 
 Signaux corrélés comptés plusieurs fois (IP, pays, déplacement) ; poids non appris sur données réelles ; contournable par un attaquant qui imite le contexte de la victime. À mesurer dans [[Protocole d'évaluation]].
+
+## Précisions apportées par l'implémentation
+
+- **Politique** : `risk-engine/policy/default.json`, validée au démarrage (types, bornes, seuils croissants) ; sa version figure dans chaque décision. Les poids ci-dessus y sont repris à l'identique.
+- **Compte** : identifié par le nom d'utilisateur normalisé puis pseudonymisé, y compris pour les noms qui n'existent pas (indispensable à S7).
+- **S1** : le moteur n'enregistre un appareil qu'après un événement `success` (authentification complète) ; un jeton mal formé est traité comme absent, car il vient du navigateur.
+- **S6** : la fenêtre de 15 minutes repart à la dernière connexion réussie du compte.
+- **S7** : compte les comptes distincts en échec depuis l'adresse sur 10 minutes ; huit échecs d'un seul compte ne comptent pas.
+- **Donnée absente** (adresse illisible, pays inconnu) : signal marqué `available: false`, 0 point, listé dans la réponse.
+- **Géolocalisation et réputation** : tables **synthétiques** de laboratoire (plages de documentation RFC 5737 et plages privées du simulateur 10.10/16, 10.20/16, 10.30/16), à remplacer par une vraie base pour toute autre utilisation. Une autre adresse privée ou celle de la passerelle Docker n'a pas de pays.
+- **Historique** : pseudonymes HMAC-SHA256, jamais de valeur en clair (vérifié dans la base) ; purge au-delà de 90 jours.
+- **Journal** : chaque décision est conservée avec ses signaux (table `decisions`) pour l'explication et les mesures.

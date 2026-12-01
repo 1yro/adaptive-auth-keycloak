@@ -23,7 +23,7 @@ Keycloak 1 Go, PostgreSQL 256 Mo, moteur 256 Mo, application démo 128 Mo : envi
 
 - Version 16 conservée : prise en charge par Keycloak, aucun motif de changement.
 - Deux bases et deux rôles : `keycloak` et `risque`, sans droits croisés.
-- Migrations du moteur : Alembic (proposé). Keycloak gère son propre schéma.
+- Migrations du moteur : exécuteur SQL maison plutôt qu'Alembic ([[ADR-007 Dépendances minimales du moteur de risque]]). Keycloak gère son propre schéma.
 - Aucun port publié par défaut.
 
 ## Compose (phase 4)

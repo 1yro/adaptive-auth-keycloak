@@ -1,0 +1,40 @@
+{
+  "best_trial": 91,
+  "counts": {
+    "alerted": 2,
+    "blocked": 0,
+    "credentialed": 14780,
+    "detected": 816,
+    "opportunities": 906,
+    "succeeded": 90
+  },
+  "default_is_best": false,
+  "ranking_key": [
+    19,
+    0.00013531799729364006,
+    64
+  ],
+  "rates": {
+    "alert": 0.00013531799729364006,
+    "attack_success": 0.09933774834437085,
+    "blocked": 0.0
+  },
+  "seconds": 2134,
+  "thresholds": {
+    "critical": 75,
+    "high": 60,
+    "moderate": 40
+  },
+  "trials": 106,
+  "weights": {
+    "S1": 30,
+    "S2": 10,
+    "S3": 13,
+    "S4": 0,
+    "S5": 10,
+    "S6": 3,
+    "S7": 40,
+    "S8": 35,
+    "S9": 0
+  }
+}

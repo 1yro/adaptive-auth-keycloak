@@ -1,0 +1,3718 @@
+{
+  "fingerprints": {
+    "calibrate_evaluate": "34aff69c3a1c6bf6be291c707e83264ec1ebfbba639f7cb2956a6a0dd80ce802",
+    "engine_core": "2fef8785e5140f88f4d525b9dae4de9457b9fa2e684de8746c34c62932c5892b",
+    "generator": "fdd3b232f6c0b74c05be36b5a8834eb689e16f8c1fa9c6794802fbe0bab40835",
+    "geo_reputation": "eae116e1a40a87a04abcceb972b4bb4bd82e0d38a8e5fa6e465946b6476525c2",
+    "policy_calibrated": "75243e1f6e88da8a84cb450446add65df327d2225d72cac0b5650bca1e0620ad",
+    "policy_default": "dc7719f41e9a5ccfa5089e23ace6d1063997a90c5e89a2821c92d00b49318095",
+    "replay_metrics_run_live": "23d6b9e16cdb0d7bc1fe629b82b3a11d9acf7e29bea82e5c4ba4164f67191406"
+  },
+  "machine": "Windows-11-10.0.26200-SP0",
+  "policies": {
+    "calibrated": {
+      "description": "Politique calibrée sur les graines 101 à 103 (voir docs/05-TESTS/Pré-enregistrement de la campagne.md), essai 91 sur 106. Les poids restent des hypothèses réglées sur des données synthétiques.",
+      "parameters": {
+        "cold_start_successes": 3,
+        "hour_min_successes": 5,
+        "hour_tolerance": 1,
+        "s6_cap": 25,
+        "travel_max_kmh": 900,
+        "travel_min_km": 300,
+        "velocity_min_accounts": 5
+      },
+      "thresholds": {
+        "critical": 75,
+        "high": 60,
+        "moderate": 40
+      },
+      "version": "2026-12-01-c1",
+      "weights": {
+        "S1": 30,
+        "S2": 10,
+        "S3": 13,
+        "S4": 0,
+        "S5": 10,
+        "S6": 3,
+        "S7": 40,
+        "S8": 35,
+        "S9": 0
+      },
+      "windows": {
+        "failures_account_minutes": 15,
+        "failures_ip_minutes": 10,
+        "history_days": 90,
+        "retention_days": 90
+      }
+    },
+    "depart": {
+      "description": "Hypothèses de départ (ADR-004), à évaluer : aucun poids n'est appris sur des données réelles.",
+      "parameters": {
+        "cold_start_successes": 3,
+        "hour_min_successes": 5,
+        "hour_tolerance": 1,
+        "s6_cap": 25,
+        "travel_max_kmh": 900,
+        "travel_min_km": 300,
+        "velocity_min_accounts": 5
+      },
+      "thresholds": {
+        "critical": 85,
+        "high": 60,
+        "moderate": 30
+      },
+      "version": "2026-12-01-h1",
+      "weights": {
+        "S1": 30,
+        "S2": 10,
+        "S3": 25,
+        "S4": 40,
+        "S5": 10,
+        "S6": 5,
+        "S7": 40,
+        "S8": 35,
+        "S9": 10
+      },
+      "windows": {
+        "failures_account_minutes": 15,
+        "failures_ip_minutes": 10,
+        "history_days": 90,
+        "retention_days": 90
+      }
+    }
+  },
+  "populations": {
+    "nomades|listed=0.0": {
+      "dataset_sha256": {
+        "201": "f52c3ef5203205454a8d79b2f68159a51c17074d07d9237b0c8f8a9f5c575e90",
+        "202": "bd9610acf6dfa8c16816cb307c70e16d49167c157d0d655ff64b79b02e0ad039",
+        "203": "703bef7c6e7c94767ab543ec7896e6aedefb504b4690e1431019dc21ebcaf24f",
+        "204": "33d813dc8db6bffc1e324ad9892ae4ca4b89ca20a0eef3a58d004dcf76ccf6e8",
+        "205": "188b07b33439e5a242502025e995f50cf5d0496d50ceeec48ca861f51b5a4068"
+      },
+      "pooled": {
+        "C0": {
+          "attack": {
+            "blocked": 0,
+            "campaigns_compromised": {
+              "ci95": [
+                0.9941691599316133,
+                0.9999999999999999
+              ],
+              "k": 655,
+              "n": 655,
+              "rate": 1.0
+            },
+            "detected": 0,
+            "detection": {
+              "ci95": [
+                0.0,
+                0.005009639539638955
+              ],
+              "k": 0,
+              "n": 763,
+              "rate": 0.0
+            },
+            "false_negative": {
+              "ci95": [
+                0.9949903604603609,
+                1.0
+              ],
+              "k": 763,
+              "n": 763,
+              "rate": 1.0
+            },
+            "opportunities": 763,
+            "succeeded": 763
+          },
+          "legit": {
+            "alerted": 0,
+            "assumed_extra_seconds_per_100_logins": 0.0,
+            "blocked": 0,
+            "challenged": 0,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 8860,
+              "succeeded": 8860
+            },
+            "B1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 100
+            },
+            "C2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 138,
+              "succeeded": 138
+            },
+            "C3": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 300
+            },
+            "C4a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 150
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              null,
+              null
+            ],
+            "k": 0,
+            "n": 0,
+            "rate": null
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.005009639539638955
+            ],
+            "k": 0,
+            "n": 763,
+            "rate": 0.0
+          }
+        },
+        "C1": {
+          "attack": {
+            "blocked": 93,
+            "campaigns_compromised": {
+              "ci95": [
+                0.8291938586968397,
+                0.8826616161244223
+              ],
+              "k": 562,
+              "n": 655,
+              "rate": 0.8580152671755725
+            },
+            "detected": 93,
+            "detection": {
+              "ci95": [
+                0.10054846647000759,
+                0.14701452437451623
+              ],
+              "k": 93,
+              "n": 763,
+              "rate": 0.1218872870249017
+            },
+            "false_negative": {
+              "ci95": [
+                0.8529854756254838,
+                0.8994515335299924
+              ],
+              "k": 670,
+              "n": 763,
+              "rate": 0.8781127129750983
+            },
+            "opportunities": 763,
+            "succeeded": 670
+          },
+          "legit": {
+            "alerted": 2,
+            "assumed_extra_seconds_per_100_logins": 0.0,
+            "blocked": 2,
+            "challenged": 0,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                4.338508234839932e-05,
+                0.0005767080872513212
+              ],
+              "k": 2,
+              "n": 12642,
+              "rate": 0.00015820281601012498
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                4.338508234839932e-05,
+                0.0005767080872513212
+              ],
+              "k": 2,
+              "n": 12642,
+              "rate": 0.00015820281601012498
+            },
+            "lost": 2,
+            "prompts_per_100_logins": 0.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 2,
+              "blocked": 2,
+              "n": 8860,
+              "succeeded": 8858
+            },
+            "B1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 93,
+              "blocked": 93,
+              "n": 100,
+              "succeeded": 7
+            },
+            "C2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 138,
+              "succeeded": 138
+            },
+            "C3": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 300
+            },
+            "C4a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 150
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.9264573686165072,
+              0.9942076145484762
+            ],
+            "k": 93,
+            "n": 95,
+            "rate": 0.9789473684210527
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.10054846647000759,
+              0.14701452437451623
+            ],
+            "k": 93,
+            "n": 763,
+            "rate": 0.1218872870249017
+          }
+        },
+        "C2": {
+          "attack": {
+            "blocked": 0,
+            "campaigns_compromised": {
+              "ci95": [
+                0.0,
+                0.005830840068386694
+              ],
+              "k": 0,
+              "n": 655,
+              "rate": 0.0
+            },
+            "detected": 763,
+            "detection": {
+              "ci95": [
+                0.9949903604603609,
+                1.0
+              ],
+              "k": 763,
+              "n": 763,
+              "rate": 1.0
+            },
+            "false_negative": {
+              "ci95": [
+                0.0,
+                0.005009639539638955
+              ],
+              "k": 0,
+              "n": 763,
+              "rate": 0.0
+            },
+            "opportunities": 763,
+            "succeeded": 0
+          },
+          "legit": {
+            "alerted": 12642,
+            "assumed_extra_seconds_per_100_logins": 1500.0,
+            "blocked": 0,
+            "challenged": 12642,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.9996962163435608,
+                1.0
+              ],
+              "k": 12642,
+              "n": 12642,
+              "rate": 1.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 100.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 8860,
+              "blocked": 0,
+              "n": 8860,
+              "succeeded": 8860
+            },
+            "B1": {
+              "alerted": 614,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 1381,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 427,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 159,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 1201,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 138,
+              "blocked": 0,
+              "n": 138,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 75,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 0
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.9949903604603609,
+              1.0
+            ],
+            "k": 763,
+            "n": 763,
+            "rate": 1.0
+          }
+        },
+        "C3 calibrée": {
+          "attack": {
+            "blocked": 133,
+            "campaigns_compromised": {
+              "ci95": [
+                0.09233320853993557,
+                0.14116995823034728
+              ],
+              "k": 75,
+              "n": 655,
+              "rate": 0.11450381679389313
+            },
+            "detected": 688,
+            "detection": {
+              "ci95": [
+                0.8785236417769287,
+                0.9208591773085253
+              ],
+              "k": 688,
+              "n": 763,
+              "rate": 0.9017038007863696
+            },
+            "false_negative": {
+              "ci95": [
+                0.0791408226914748,
+                0.12147635822307132
+              ],
+              "k": 75,
+              "n": 763,
+              "rate": 0.0982961992136304
+            },
+            "opportunities": 763,
+            "succeeded": 75
+          },
+          "legit": {
+            "alerted": 7,
+            "assumed_extra_seconds_per_100_logins": 0.8305647840531561,
+            "blocked": 0,
+            "challenged": 7,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.0002682436740203003,
+                0.0011426232784805123
+              ],
+              "k": 7,
+              "n": 12642,
+              "rate": 0.0005537098560354374
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.05537098560354374
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 2,
+              "blocked": 0,
+              "n": 8860,
+              "succeeded": 8860
+            },
+            "B1": {
+              "alerted": 2,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 1,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 2,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 138,
+              "blocked": 133,
+              "n": 138,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.9793569300356562,
+              0.9951128210495683
+            ],
+            "k": 688,
+            "n": 695,
+            "rate": 0.9899280575539569
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.8785236417769287,
+              0.9208591773085253
+            ],
+            "k": 688,
+            "n": 763,
+            "rate": 0.9017038007863696
+          }
+        },
+        "C3 départ": {
+          "attack": {
+            "blocked": 124,
+            "campaigns_compromised": {
+              "ci95": [
+                0.09095579167268963,
+                0.13951174407490124
+              ],
+              "k": 74,
+              "n": 655,
+              "rate": 0.11297709923664122
+            },
+            "detected": 689,
+            "detection": {
+              "ci95": [
+                0.879952234983632,
+                0.9220386846534874
+              ],
+              "k": 689,
+              "n": 763,
+              "rate": 0.9030144167758847
+            },
+            "false_negative": {
+              "ci95": [
+                0.07796131534651263,
+                0.12004776501636805
+              ],
+              "k": 74,
+              "n": 763,
+              "rate": 0.09698558322411534
+            },
+            "opportunities": 763,
+            "succeeded": 74
+          },
+          "legit": {
+            "alerted": 1287,
+            "assumed_extra_seconds_per_100_logins": 152.70526815377315,
+            "blocked": 0,
+            "challenged": 1287,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.09665262074251364,
+                0.1071963346326668
+              ],
+              "k": 1287,
+              "n": 12642,
+              "rate": 0.10180351210251543
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 10.180351210251542
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 420,
+              "blocked": 0,
+              "n": 8860,
+              "succeeded": 8860
+            },
+            "B1": {
+              "alerted": 614,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 3,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 82,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 159,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 9,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 138,
+              "blocked": 124,
+              "n": 138,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 1,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 74
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.3279838135678419,
+              0.3699718208627104
+            ],
+            "k": 689,
+            "n": 1976,
+            "rate": 0.34868421052631576
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.879952234983632,
+              0.9220386846534874
+            ],
+            "k": 689,
+            "n": 763,
+            "rate": 0.9030144167758847
+          }
+        }
+      },
+      "spread": {
+        "C0": {
+          "attack_succeeded": [
+            1.0,
+            1.0
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C1": {
+          "attack_succeeded": [
+            0.8639,
+            0.9024
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0004
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0004
+          ]
+        },
+        "C2": {
+          "attack_succeeded": [
+            0.0,
+            0.0
+          ],
+          "legit_alerted": [
+            1.0,
+            1.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C3 calibrée": {
+          "attack_succeeded": [
+            0.0915,
+            0.1027
+          ],
+          "legit_alerted": [
+            0.0004,
+            0.0008
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C3 départ": {
+          "attack_succeeded": [
+            0.0915,
+            0.1027
+          ],
+          "legit_alerted": [
+            0.0925,
+            0.1119
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "nomades|listed=0.3": {
+      "dataset_sha256": {
+        "201": "261a457aa7f81f920053e0e3e68c9c60dd7008eea827c25972f3dadafa14cf54",
+        "202": "2e08d06ee999a8a48c8557c3af579e3c57ba3795fe3517fb246e253e6af897f2",
+        "203": "c9a3ce7d0688c74267a157a6b1c9cb7cd3347769b940238131b02a5059d1ff6c",
+        "204": "2762514aeae71912096b93cc7cdfba93571053f166a12afc5ba675f03e935e58",
+        "205": "9c92addbeb4b8c159ef35f8e0a73523821fe8ef858348d25c918baebd370d924"
+      },
+      "pooled": {
+        "C0": {
+          "attack": {
+            "blocked": 0,
+            "campaigns_compromised": {
+              "ci95": [
+                0.9941691599316133,
+                0.9999999999999999
+              ],
+              "k": 655,
+              "n": 655,
+              "rate": 1.0
+            },
+            "detected": 0,
+            "detection": {
+              "ci95": [
+                0.0,
+                0.005009639539638955
+              ],
+              "k": 0,
+              "n": 763,
+              "rate": 0.0
+            },
+            "false_negative": {
+              "ci95": [
+                0.9949903604603609,
+                1.0
+              ],
+              "k": 763,
+              "n": 763,
+              "rate": 1.0
+            },
+            "opportunities": 763,
+            "succeeded": 763
+          },
+          "legit": {
+            "alerted": 0,
+            "assumed_extra_seconds_per_100_logins": 0.0,
+            "blocked": 0,
+            "challenged": 0,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 8860,
+              "succeeded": 8860
+            },
+            "B1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 100
+            },
+            "C2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 138,
+              "succeeded": 138
+            },
+            "C3": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 300
+            },
+            "C4a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 150
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              null,
+              null
+            ],
+            "k": 0,
+            "n": 0,
+            "rate": null
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.005009639539638955
+            ],
+            "k": 0,
+            "n": 763,
+            "rate": 0.0
+          }
+        },
+        "C1": {
+          "attack": {
+            "blocked": 93,
+            "campaigns_compromised": {
+              "ci95": [
+                0.8291938586968397,
+                0.8826616161244223
+              ],
+              "k": 562,
+              "n": 655,
+              "rate": 0.8580152671755725
+            },
+            "detected": 93,
+            "detection": {
+              "ci95": [
+                0.10054846647000759,
+                0.14701452437451623
+              ],
+              "k": 93,
+              "n": 763,
+              "rate": 0.1218872870249017
+            },
+            "false_negative": {
+              "ci95": [
+                0.8529854756254838,
+                0.8994515335299924
+              ],
+              "k": 670,
+              "n": 763,
+              "rate": 0.8781127129750983
+            },
+            "opportunities": 763,
+            "succeeded": 670
+          },
+          "legit": {
+            "alerted": 2,
+            "assumed_extra_seconds_per_100_logins": 0.0,
+            "blocked": 2,
+            "challenged": 0,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                4.338508234839932e-05,
+                0.0005767080872513212
+              ],
+              "k": 2,
+              "n": 12642,
+              "rate": 0.00015820281601012498
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                4.338508234839932e-05,
+                0.0005767080872513212
+              ],
+              "k": 2,
+              "n": 12642,
+              "rate": 0.00015820281601012498
+            },
+            "lost": 2,
+            "prompts_per_100_logins": 0.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 2,
+              "blocked": 2,
+              "n": 8860,
+              "succeeded": 8858
+            },
+            "B1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 93,
+              "blocked": 93,
+              "n": 100,
+              "succeeded": 7
+            },
+            "C2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 138,
+              "succeeded": 138
+            },
+            "C3": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 300
+            },
+            "C4a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 150
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.9264573686165072,
+              0.9942076145484762
+            ],
+            "k": 93,
+            "n": 95,
+            "rate": 0.9789473684210527
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.10054846647000759,
+              0.14701452437451623
+            ],
+            "k": 93,
+            "n": 763,
+            "rate": 0.1218872870249017
+          }
+        },
+        "C2": {
+          "attack": {
+            "blocked": 0,
+            "campaigns_compromised": {
+              "ci95": [
+                0.0,
+                0.005830840068386694
+              ],
+              "k": 0,
+              "n": 655,
+              "rate": 0.0
+            },
+            "detected": 763,
+            "detection": {
+              "ci95": [
+                0.9949903604603609,
+                1.0
+              ],
+              "k": 763,
+              "n": 763,
+              "rate": 1.0
+            },
+            "false_negative": {
+              "ci95": [
+                0.0,
+                0.005009639539638955
+              ],
+              "k": 0,
+              "n": 763,
+              "rate": 0.0
+            },
+            "opportunities": 763,
+            "succeeded": 0
+          },
+          "legit": {
+            "alerted": 12642,
+            "assumed_extra_seconds_per_100_logins": 1500.0,
+            "blocked": 0,
+            "challenged": 12642,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.9996962163435608,
+                1.0
+              ],
+              "k": 12642,
+              "n": 12642,
+              "rate": 1.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 100.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 8860,
+              "blocked": 0,
+              "n": 8860,
+              "succeeded": 8860
+            },
+            "B1": {
+              "alerted": 614,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 1381,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 427,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 159,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 1201,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 138,
+              "blocked": 0,
+              "n": 138,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 75,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 0
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.9949903604603609,
+              1.0
+            ],
+            "k": 763,
+            "n": 763,
+            "rate": 1.0
+          }
+        },
+        "C3 calibrée": {
+          "attack": {
+            "blocked": 250,
+            "campaigns_compromised": {
+              "ci95": [
+                0.09233320853993557,
+                0.14116995823034728
+              ],
+              "k": 75,
+              "n": 655,
+              "rate": 0.11450381679389313
+            },
+            "detected": 688,
+            "detection": {
+              "ci95": [
+                0.8785236417769287,
+                0.9208591773085253
+              ],
+              "k": 688,
+              "n": 763,
+              "rate": 0.9017038007863696
+            },
+            "false_negative": {
+              "ci95": [
+                0.0791408226914748,
+                0.12147635822307132
+              ],
+              "k": 75,
+              "n": 763,
+              "rate": 0.0982961992136304
+            },
+            "opportunities": 763,
+            "succeeded": 75
+          },
+          "legit": {
+            "alerted": 7,
+            "assumed_extra_seconds_per_100_logins": 0.8305647840531561,
+            "blocked": 0,
+            "challenged": 7,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.0002682436740203003,
+                0.0011426232784805123
+              ],
+              "k": 7,
+              "n": 12642,
+              "rate": 0.0005537098560354374
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.05537098560354374
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 2,
+              "blocked": 0,
+              "n": 8860,
+              "succeeded": 8860
+            },
+            "B1": {
+              "alerted": 2,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 1,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 2,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 24,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 138,
+              "blocked": 134,
+              "n": 138,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 92,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.9793569300356562,
+              0.9951128210495683
+            ],
+            "k": 688,
+            "n": 695,
+            "rate": 0.9899280575539569
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.8785236417769287,
+              0.9208591773085253
+            ],
+            "k": 688,
+            "n": 763,
+            "rate": 0.9017038007863696
+          }
+        },
+        "C3 départ": {
+          "attack": {
+            "blocked": 237,
+            "campaigns_compromised": {
+              "ci95": [
+                0.08820511171623853,
+                0.13619116198596845
+              ],
+              "k": 72,
+              "n": 655,
+              "rate": 0.1099236641221374
+            },
+            "detected": 691,
+            "detection": {
+              "ci95": [
+                0.8828128947276347,
+                0.9243942260128154
+              ],
+              "k": 691,
+              "n": 763,
+              "rate": 0.9056356487549148
+            },
+            "false_negative": {
+              "ci95": [
+                0.07560577398718453,
+                0.1171871052723653
+              ],
+              "k": 72,
+              "n": 763,
+              "rate": 0.09436435124508519
+            },
+            "opportunities": 763,
+            "succeeded": 72
+          },
+          "legit": {
+            "alerted": 1287,
+            "assumed_extra_seconds_per_100_logins": 152.70526815377315,
+            "blocked": 0,
+            "challenged": 1287,
+            "credentialed": 12642,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.0003037836564392836
+              ],
+              "k": 0,
+              "n": 12642,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.09665262074251364,
+                0.1071963346326668
+              ],
+              "k": 1287,
+              "n": 12642,
+              "rate": 0.10180351210251543
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 10.180351210251542
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 420,
+              "blocked": 0,
+              "n": 8860,
+              "succeeded": 8860
+            },
+            "B1": {
+              "alerted": 614,
+              "blocked": 0,
+              "n": 614,
+              "succeeded": 614
+            },
+            "B2": {
+              "alerted": 3,
+              "blocked": 0,
+              "n": 1381,
+              "succeeded": 1381
+            },
+            "B3a": {
+              "alerted": 82,
+              "blocked": 0,
+              "n": 427,
+              "succeeded": 427
+            },
+            "B3b": {
+              "alerted": 159,
+              "blocked": 0,
+              "n": 159,
+              "succeeded": 159
+            },
+            "B4": {
+              "alerted": 9,
+              "blocked": 0,
+              "n": 1201,
+              "succeeded": 1201
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 24,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 138,
+              "blocked": 131,
+              "n": 138,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 82,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 3,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 72
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.328642232943729,
+              0.37062737568695064
+            ],
+            "k": 691,
+            "n": 1978,
+            "rate": 0.3493427704752275
+          },
+          "prevalence": {
+            "ci95": [
+              0.05312234321475556,
+              0.060969660079548404
+            ],
+            "k": 763,
+            "n": 13405,
+            "rate": 0.05691906005221932
+          },
+          "recall": {
+            "ci95": [
+              0.8828128947276347,
+              0.9243942260128154
+            ],
+            "k": 691,
+            "n": 763,
+            "rate": 0.9056356487549148
+          }
+        }
+      },
+      "spread": {
+        "C0": {
+          "attack_succeeded": [
+            1.0,
+            1.0
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C1": {
+          "attack_succeeded": [
+            0.8639,
+            0.9024
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0004
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0004
+          ]
+        },
+        "C2": {
+          "attack_succeeded": [
+            0.0,
+            0.0
+          ],
+          "legit_alerted": [
+            1.0,
+            1.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C3 calibrée": {
+          "attack_succeeded": [
+            0.0915,
+            0.1027
+          ],
+          "legit_alerted": [
+            0.0004,
+            0.0008
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C3 départ": {
+          "attack_succeeded": [
+            0.089,
+            0.102
+          ],
+          "legit_alerted": [
+            0.0925,
+            0.1119
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "reference|listed=0.0": {
+      "dataset_sha256": {
+        "201": "349873eca46de2b9d4c714eae4d5e487f8270b6ea58f372f0de6e88742836d4f",
+        "202": "095387bad4bc90946064329c0ced667aeede9239453271f361ea3ef88a4be30b",
+        "203": "70d422b57bb33e94698c8d4bb55039345b5c7013dea1290b15df08c9a7c0efb7",
+        "204": "13be3352556325a1de760b51bdf2dc013be26023d1c2d03eb7d729cd542139d0",
+        "205": "1f22e49f2eacfea86e65ff675b735eea1237ec157bdc462e92305e903a501575"
+      },
+      "pooled": {
+        "C0": {
+          "attack": {
+            "blocked": 0,
+            "campaigns_compromised": {
+              "ci95": [
+                0.9941602963388148,
+                1.0
+              ],
+              "k": 654,
+              "n": 654,
+              "rate": 1.0
+            },
+            "detected": 0,
+            "detection": {
+              "ci95": [
+                0.0,
+                0.0049836438510843205
+              ],
+              "k": 0,
+              "n": 767,
+              "rate": 0.0
+            },
+            "false_negative": {
+              "ci95": [
+                0.9950163561489157,
+                1.0
+              ],
+              "k": 767,
+              "n": 767,
+              "rate": 1.0
+            },
+            "opportunities": 767,
+            "succeeded": 767
+          },
+          "legit": {
+            "alerted": 0,
+            "assumed_extra_seconds_per_100_logins": 0.0,
+            "blocked": 0,
+            "challenged": 0,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 100
+            },
+            "C2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 142,
+              "succeeded": 142
+            },
+            "C3": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 300
+            },
+            "C4a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 150
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              null,
+              null
+            ],
+            "k": 0,
+            "n": 0,
+            "rate": null
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.0049836438510843205
+            ],
+            "k": 0,
+            "n": 767,
+            "rate": 0.0
+          }
+        },
+        "C1": {
+          "attack": {
+            "blocked": 87,
+            "campaigns_compromised": {
+              "ci95": [
+                0.8387892566535751,
+                0.8908696764391331
+              ],
+              "k": 567,
+              "n": 654,
+              "rate": 0.8669724770642202
+            },
+            "detected": 87,
+            "detection": {
+              "ci95": [
+                0.09288592367185589,
+                0.13782502913608805
+              ],
+              "k": 87,
+              "n": 767,
+              "rate": 0.11342894393741851
+            },
+            "false_negative": {
+              "ci95": [
+                0.862174970863912,
+                0.9071140763281441
+              ],
+              "k": 680,
+              "n": 767,
+              "rate": 0.8865710560625815
+            },
+            "opportunities": 767,
+            "succeeded": 680
+          },
+          "legit": {
+            "alerted": 0,
+            "assumed_extra_seconds_per_100_logins": 0.0,
+            "blocked": 0,
+            "challenged": 0,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 87,
+              "blocked": 87,
+              "n": 100,
+              "succeeded": 13
+            },
+            "C2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 142,
+              "succeeded": 142
+            },
+            "C3": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 300
+            },
+            "C4a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 150
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.957711004649852,
+              1.0
+            ],
+            "k": 87,
+            "n": 87,
+            "rate": 1.0
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.09288592367185589,
+              0.13782502913608805
+            ],
+            "k": 87,
+            "n": 767,
+            "rate": 0.11342894393741851
+          }
+        },
+        "C2": {
+          "attack": {
+            "blocked": 0,
+            "campaigns_compromised": {
+              "ci95": [
+                0.0,
+                0.005839703661185306
+              ],
+              "k": 0,
+              "n": 654,
+              "rate": 0.0
+            },
+            "detected": 767,
+            "detection": {
+              "ci95": [
+                0.9950163561489157,
+                1.0
+              ],
+              "k": 767,
+              "n": 767,
+              "rate": 1.0
+            },
+            "false_negative": {
+              "ci95": [
+                0.0,
+                0.0049836438510843205
+              ],
+              "k": 0,
+              "n": 767,
+              "rate": 0.0
+            },
+            "opportunities": 767,
+            "succeeded": 0
+          },
+          "legit": {
+            "alerted": 12230,
+            "assumed_extra_seconds_per_100_logins": 1500.0,
+            "blocked": 0,
+            "challenged": 12230,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.9996859857986062,
+                0.9999999999999998
+              ],
+              "k": 12230,
+              "n": 12230,
+              "rate": 1.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 100.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 10443,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 241,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 879,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 181,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 98,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 388,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 142,
+              "blocked": 0,
+              "n": 142,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 75,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 0
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.9950163561489157,
+              1.0
+            ],
+            "k": 767,
+            "n": 767,
+            "rate": 1.0
+          }
+        },
+        "C3 calibrée": {
+          "attack": {
+            "blocked": 137,
+            "campaigns_compromised": {
+              "ci95": [
+                0.09247594970257521,
+                0.1413821705500814
+              ],
+              "k": 75,
+              "n": 654,
+              "rate": 0.11467889908256881
+            },
+            "detected": 692,
+            "detection": {
+              "ci95": [
+                0.8791480976527184,
+                0.9212757507747666
+              ],
+              "k": 692,
+              "n": 767,
+              "rate": 0.9022164276401564
+            },
+            "false_negative": {
+              "ci95": [
+                0.07872424922523337,
+                0.12085190234728167
+              ],
+              "k": 75,
+              "n": 767,
+              "rate": 0.09778357235984354
+            },
+            "opportunities": 767,
+            "succeeded": 75
+          },
+          "legit": {
+            "alerted": 1,
+            "assumed_extra_seconds_per_100_logins": 0.12264922322158625,
+            "blocked": 0,
+            "challenged": 1,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                1.4433507570152685e-05,
+                0.00046306163998840316
+              ],
+              "k": 1,
+              "n": 12230,
+              "rate": 8.176614881439084e-05
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.008176614881439084
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 1,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 142,
+              "blocked": 137,
+              "n": 142,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.9918717972609061,
+              0.999745235935734
+            ],
+            "k": 692,
+            "n": 693,
+            "rate": 0.9985569985569985
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.8791480976527184,
+              0.9212757507747666
+            ],
+            "k": 692,
+            "n": 767,
+            "rate": 0.9022164276401564
+          }
+        },
+        "C3 départ": {
+          "attack": {
+            "blocked": 135,
+            "campaigns_compromised": {
+              "ci95": [
+                0.09247594970257521,
+                0.1413821705500814
+              ],
+              "k": 75,
+              "n": 654,
+              "rate": 0.11467889908256881
+            },
+            "detected": 692,
+            "detection": {
+              "ci95": [
+                0.8791480976527184,
+                0.9212757507747666
+              ],
+              "k": 692,
+              "n": 767,
+              "rate": 0.9022164276401564
+            },
+            "false_negative": {
+              "ci95": [
+                0.07872424922523337,
+                0.12085190234728167
+              ],
+              "k": 75,
+              "n": 767,
+              "rate": 0.09778357235984354
+            },
+            "opportunities": 767,
+            "succeeded": 75
+          },
+          "legit": {
+            "alerted": 559,
+            "assumed_extra_seconds_per_100_logins": 68.56091578086672,
+            "blocked": 0,
+            "challenged": 559,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.04214627660034687,
+                0.04955358650724804
+              ],
+              "k": 559,
+              "n": 12230,
+              "rate": 0.04570727718724448
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 4.570727718724448
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 171,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 241,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 47,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 98,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 2,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 142,
+              "blocked": 135,
+              "n": 142,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.5254859864108432,
+              0.5805034866828127
+            ],
+            "k": 692,
+            "n": 1251,
+            "rate": 0.5531574740207834
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.8791480976527184,
+              0.9212757507747666
+            ],
+            "k": 692,
+            "n": 767,
+            "rate": 0.9022164276401564
+          }
+        }
+      },
+      "spread": {
+        "C0": {
+          "attack_succeeded": [
+            1.0,
+            1.0
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C1": {
+          "attack_succeeded": [
+            0.8649,
+            0.9187
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C2": {
+          "attack_succeeded": [
+            0.0,
+            0.0
+          ],
+          "legit_alerted": [
+            1.0,
+            1.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C3 calibrée": {
+          "attack_succeeded": [
+            0.0938,
+            0.1014
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0004
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C3 départ": {
+          "attack_succeeded": [
+            0.0938,
+            0.1014
+          ],
+          "legit_alerted": [
+            0.0426,
+            0.0521
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "reference|listed=0.3": {
+      "dataset_sha256": {
+        "201": "66ac090ea9f773bcbe083f6074a2123dc35b2a350697c56db4b2a5ea93b95940",
+        "202": "45a5a00cacc28da61c7cc0b445af5b0eecc220050b11ee4dc26b393c5614008d",
+        "203": "cd724c293c9e11b1b923a6a3dd3e62eab72d8cd7fc76610244eec323472e1ca4",
+        "204": "e3adbad7191974da179677d90d654c4ac45bee8c0fc1ec8e2dfde0900101a455",
+        "205": "631f727bb52beddc3757bae345ac7a73587c57d37d1c0a15d30bc20df7dc39ea"
+      },
+      "pooled": {
+        "C0": {
+          "attack": {
+            "blocked": 0,
+            "campaigns_compromised": {
+              "ci95": [
+                0.9941602963388148,
+                1.0
+              ],
+              "k": 654,
+              "n": 654,
+              "rate": 1.0
+            },
+            "detected": 0,
+            "detection": {
+              "ci95": [
+                0.0,
+                0.0049836438510843205
+              ],
+              "k": 0,
+              "n": 767,
+              "rate": 0.0
+            },
+            "false_negative": {
+              "ci95": [
+                0.9950163561489157,
+                1.0
+              ],
+              "k": 767,
+              "n": 767,
+              "rate": 1.0
+            },
+            "opportunities": 767,
+            "succeeded": 767
+          },
+          "legit": {
+            "alerted": 0,
+            "assumed_extra_seconds_per_100_logins": 0.0,
+            "blocked": 0,
+            "challenged": 0,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 100
+            },
+            "C2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 142,
+              "succeeded": 142
+            },
+            "C3": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 300
+            },
+            "C4a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 150
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              null,
+              null
+            ],
+            "k": 0,
+            "n": 0,
+            "rate": null
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.0049836438510843205
+            ],
+            "k": 0,
+            "n": 767,
+            "rate": 0.0
+          }
+        },
+        "C1": {
+          "attack": {
+            "blocked": 87,
+            "campaigns_compromised": {
+              "ci95": [
+                0.8387892566535751,
+                0.8908696764391331
+              ],
+              "k": 567,
+              "n": 654,
+              "rate": 0.8669724770642202
+            },
+            "detected": 87,
+            "detection": {
+              "ci95": [
+                0.09288592367185589,
+                0.13782502913608805
+              ],
+              "k": 87,
+              "n": 767,
+              "rate": 0.11342894393741851
+            },
+            "false_negative": {
+              "ci95": [
+                0.862174970863912,
+                0.9071140763281441
+              ],
+              "k": 680,
+              "n": 767,
+              "rate": 0.8865710560625815
+            },
+            "opportunities": 767,
+            "succeeded": 680
+          },
+          "legit": {
+            "alerted": 0,
+            "assumed_extra_seconds_per_100_logins": 0.0,
+            "blocked": 0,
+            "challenged": 0,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 87,
+              "blocked": 87,
+              "n": 100,
+              "succeeded": 13
+            },
+            "C2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 142,
+              "succeeded": 142
+            },
+            "C3": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 300
+            },
+            "C4a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 150
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.957711004649852,
+              1.0
+            ],
+            "k": 87,
+            "n": 87,
+            "rate": 1.0
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.09288592367185589,
+              0.13782502913608805
+            ],
+            "k": 87,
+            "n": 767,
+            "rate": 0.11342894393741851
+          }
+        },
+        "C2": {
+          "attack": {
+            "blocked": 0,
+            "campaigns_compromised": {
+              "ci95": [
+                0.0,
+                0.005839703661185306
+              ],
+              "k": 0,
+              "n": 654,
+              "rate": 0.0
+            },
+            "detected": 767,
+            "detection": {
+              "ci95": [
+                0.9950163561489157,
+                1.0
+              ],
+              "k": 767,
+              "n": 767,
+              "rate": 1.0
+            },
+            "false_negative": {
+              "ci95": [
+                0.0,
+                0.0049836438510843205
+              ],
+              "k": 0,
+              "n": 767,
+              "rate": 0.0
+            },
+            "opportunities": 767,
+            "succeeded": 0
+          },
+          "legit": {
+            "alerted": 12230,
+            "assumed_extra_seconds_per_100_logins": 1500.0,
+            "blocked": 0,
+            "challenged": 12230,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.9996859857986062,
+                0.9999999999999998
+              ],
+              "k": 12230,
+              "n": 12230,
+              "rate": 1.0
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 100.0
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 10443,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 241,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 879,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 181,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 98,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 388,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 0,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 142,
+              "blocked": 0,
+              "n": 142,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 0,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 75,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 0
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.9950163561489157,
+              1.0
+            ],
+            "k": 767,
+            "n": 767,
+            "rate": 1.0
+          }
+        },
+        "C3 calibrée": {
+          "attack": {
+            "blocked": 245,
+            "campaigns_compromised": {
+              "ci95": [
+                0.09247594970257521,
+                0.1413821705500814
+              ],
+              "k": 75,
+              "n": 654,
+              "rate": 0.11467889908256881
+            },
+            "detected": 692,
+            "detection": {
+              "ci95": [
+                0.8791480976527184,
+                0.9212757507747666
+              ],
+              "k": 692,
+              "n": 767,
+              "rate": 0.9022164276401564
+            },
+            "false_negative": {
+              "ci95": [
+                0.07872424922523337,
+                0.12085190234728167
+              ],
+              "k": 75,
+              "n": 767,
+              "rate": 0.09778357235984354
+            },
+            "opportunities": 767,
+            "succeeded": 75
+          },
+          "legit": {
+            "alerted": 1,
+            "assumed_extra_seconds_per_100_logins": 0.12264922322158625,
+            "blocked": 0,
+            "challenged": 1,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                1.4433507570152685e-05,
+                0.00046306163998840316
+              ],
+              "k": 1,
+              "n": 12230,
+              "rate": 8.176614881439084e-05
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 0.008176614881439084
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 1,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 25,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 142,
+              "blocked": 138,
+              "n": 142,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 82,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.9918717972609061,
+              0.999745235935734
+            ],
+            "k": 692,
+            "n": 693,
+            "rate": 0.9985569985569985
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.8791480976527184,
+              0.9212757507747666
+            ],
+            "k": 692,
+            "n": 767,
+            "rate": 0.9022164276401564
+          }
+        },
+        "C3 départ": {
+          "attack": {
+            "blocked": 242,
+            "campaigns_compromised": {
+              "ci95": [
+                0.09247594970257521,
+                0.1413821705500814
+              ],
+              "k": 75,
+              "n": 654,
+              "rate": 0.11467889908256881
+            },
+            "detected": 692,
+            "detection": {
+              "ci95": [
+                0.8791480976527184,
+                0.9212757507747666
+              ],
+              "k": 692,
+              "n": 767,
+              "rate": 0.9022164276401564
+            },
+            "false_negative": {
+              "ci95": [
+                0.07872424922523337,
+                0.12085190234728167
+              ],
+              "k": 75,
+              "n": 767,
+              "rate": 0.09778357235984354
+            },
+            "opportunities": 767,
+            "succeeded": 75
+          },
+          "legit": {
+            "alerted": 559,
+            "assumed_extra_seconds_per_100_logins": 68.56091578086672,
+            "blocked": 0,
+            "challenged": 559,
+            "credentialed": 12230,
+            "false_positive_blocked": {
+              "ci95": [
+                0.0,
+                0.00031401420139361624
+              ],
+              "k": 0,
+              "n": 12230,
+              "rate": 0.0
+            },
+            "false_positive_challenged": {
+              "ci95": [
+                0.04214627660034687,
+                0.04955358650724804
+              ],
+              "k": 559,
+              "n": 12230,
+              "rate": 0.04570727718724448
+            },
+            "lost": 0,
+            "prompts_per_100_logins": 4.570727718724448
+          },
+          "per_scenario": {
+            "A1": {
+              "alerted": 171,
+              "blocked": 0,
+              "n": 10443,
+              "succeeded": 10443
+            },
+            "B1": {
+              "alerted": 241,
+              "blocked": 0,
+              "n": 241,
+              "succeeded": 241
+            },
+            "B2": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 879,
+              "succeeded": 879
+            },
+            "B3a": {
+              "alerted": 47,
+              "blocked": 0,
+              "n": 181,
+              "succeeded": 181
+            },
+            "B3b": {
+              "alerted": 98,
+              "blocked": 0,
+              "n": 98,
+              "succeeded": 98
+            },
+            "B4": {
+              "alerted": 2,
+              "blocked": 0,
+              "n": 388,
+              "succeeded": 388
+            },
+            "C1": {
+              "alerted": 100,
+              "blocked": 25,
+              "n": 100,
+              "succeeded": 0
+            },
+            "C2": {
+              "alerted": 142,
+              "blocked": 138,
+              "n": 142,
+              "succeeded": 0
+            },
+            "C3": {
+              "alerted": 300,
+              "blocked": 79,
+              "n": 300,
+              "succeeded": 0
+            },
+            "C4a": {
+              "alerted": 150,
+              "blocked": 0,
+              "n": 150,
+              "succeeded": 0
+            },
+            "C4b": {
+              "alerted": 0,
+              "blocked": 0,
+              "n": 75,
+              "succeeded": 75
+            }
+          },
+          "precision": {
+            "ci95": [
+              0.5254859864108432,
+              0.5805034866828127
+            ],
+            "k": 692,
+            "n": 1251,
+            "rate": 0.5531574740207834
+          },
+          "prevalence": {
+            "ci95": [
+              0.05509105455633616,
+              0.06319679536254909
+            ],
+            "k": 767,
+            "n": 12997,
+            "rate": 0.059013618527352464
+          },
+          "recall": {
+            "ci95": [
+              0.8791480976527184,
+              0.9212757507747666
+            ],
+            "k": 692,
+            "n": 767,
+            "rate": 0.9022164276401564
+          }
+        }
+      },
+      "spread": {
+        "C0": {
+          "attack_succeeded": [
+            1.0,
+            1.0
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C1": {
+          "attack_succeeded": [
+            0.8649,
+            0.9187
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C2": {
+          "attack_succeeded": [
+            0.0,
+            0.0
+          ],
+          "legit_alerted": [
+            1.0,
+            1.0
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C3 calibrée": {
+          "attack_succeeded": [
+            0.0938,
+            0.1014
+          ],
+          "legit_alerted": [
+            0.0,
+            0.0004
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        },
+        "C3 départ": {
+          "attack_succeeded": [
+            0.0938,
+            0.1014
+          ],
+          "legit_alerted": [
+            0.0426,
+            0.0521
+          ],
+          "legit_blocked": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "python": "3.14.7",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "sensitivity": [
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "politique calibrée"
+    },
+    {
+      "attack_succeeded": 0.455019556714472,
+      "legit_alerted": 0.0,
+      "legit_blocked": 0.0,
+      "variant": "poids S1 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 0.03254292722812756,
+      "legit_blocked": 0.0,
+      "variant": "poids S1 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.3194263363754889,
+      "legit_alerted": 0.0,
+      "legit_blocked": 0.0,
+      "variant": "poids S2 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S2 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S3 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 0.0013082583810302534,
+      "legit_blocked": 0.0,
+      "variant": "poids S3 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S4 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S4 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S5 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S5 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S6 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 0.0011447260834014717,
+      "legit_blocked": 0.0,
+      "variant": "poids S6 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S7 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S7 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S8 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S8 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S9 × 0.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "poids S9 × 1.5"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 0.03376941946034342,
+      "legit_blocked": 0.0,
+      "variant": "seuil moderate -10"
+    },
+    {
+      "attack_succeeded": 0.3194263363754889,
+      "legit_alerted": 0.0,
+      "legit_blocked": 0.0,
+      "variant": "seuil moderate +10"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "seuil high -10"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "seuil high +10"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "seuil critical -10"
+    },
+    {
+      "attack_succeeded": 0.09778357235984354,
+      "legit_alerted": 8.176614881439084e-05,
+      "legit_blocked": 0.0,
+      "variant": "seuil critical +10"
+    }
+  ]
+}

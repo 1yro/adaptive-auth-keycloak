@@ -1,6 +1,6 @@
 # Keycloak
 
-Faits relevés le 2026-12-01 dans la documentation officielle et les sources (voir [[Références]]). Seul le démarrage de 26.8.2 avec PostgreSQL a été exécuté ; les comportements ci-dessous restent à éprouver.
+Faits relevés le 2026-12-01 dans la documentation officielle et les sources (voir [[Références]]). Le démarrage de 26.8.2 avec PostgreSQL et le prototype d'extensions ont été exécutés ; les points non repris dans les constats en fin de note restent issus de la documentation.
 
 ## Versions
 
@@ -44,10 +44,19 @@ Aucune authentification fondée sur le risque native n'a été relevée dans les
 
 Limite de conteneur recommandée : au moins 750 Mo ; 2 Go pour une petite production.
 
-## À vérifier au prototype
+## Constats du prototype (exécutés le 2026-12-01)
 
-- Émission de `LOGIN_ERROR` sur mot de passe faux.
-- Pose du cookie d'appareil après la MFA.
-- Méthode d'accès à l'IP distante (`context.getConnection()`).
-- Comportement d'un sous-flux MFA pour un utilisateur sans second facteur (risque d'enrôlement forcé par l'attaquant).
-- Options PKCE et paramètres de force brute dans l'export de realm.
+Détails dans [[Prototype des extensions Keycloak]].
+
+- `LOGIN_ERROR` est bien émis sur mot de passe faux, avec l'adresse cliente.
+- L'adresse vue est celle de la passerelle Docker (172.18.0.1) : à traiter avant tout signal d'IP.
+- Un compte sans second facteur se voit proposer un enrôlement TOTP : l'étape `adaptive-require-second-factor` est indispensable.
+- Le cookie d'appareil est posé avant la fin des actions requises : ne pas lui faire confiance avant la réussite complète.
+- Deux échecs en moins d'une seconde verrouillent le compte 60 s.
+
+Phase 8 ([[Intégration Keycloak et moteur de risque]]) :
+
+- Avec `KC_PROXY_HEADERS=xforwarded` et `KC_PROXY_TRUSTED_ADDRESSES` limité à la passerelle, Keycloak lit l'adresse de `X-Forwarded-For` ; une adresse **publique** ainsi annoncée fait exiger HTTPS par un realm en `sslRequired: external`.
+- `session.getAttribute` / `setAttribute` portent une valeur d'une étape du flux jusqu'à l'écouteur d'événements, dans la même requête.
+- Le client HTTP du JDK 21 suffit pour appeler le moteur ; `JsonSerialization` de Keycloak sert à lire et écrire le JSON, sans dépendance de plus.
+- Les événements d'un utilisateur inconnu (`user_not_found`) portent bien le nom saisi dans `details.username`.

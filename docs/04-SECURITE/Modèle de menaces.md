@@ -28,4 +28,29 @@ Version initiale. Aucune mesure n'est encore implémentée ni testée.
 | T18 | Données personnelles dans les journaux | Minimisation, pseudonymisation, rétention | Inspection des journaux | Pseudonyme réidentifiable |
 | T19 | Énumération de comptes | Messages génériques, flux homogènes | Comparer réponses et temps | La demande de MFA ne survient qu'après un mot de passe valide |
 
+## État des tests (2026-12-01, realm de développement)
+
+| ID | Test exécuté | Résultat |
+|---|---|---|
+| T01 | Échecs répétés sur carol | Verrouillage dès le 2e échec rapide ; message inchangé |
+| T08 | Refresh token rejoué après rotation | Refusé |
+| T09 | Échange sans ou avec mauvais `code_verifier` ; requête sans PKCE ou en `plain` ; `redirect_uri` modifiée | Refusés |
+| T11 | Grant « mot de passe » sur `demo-app` | Refusé (flux de réinitialisation et d'inscription désactivés dans le realm, non testés) |
+| T12 | Compte sans second facteur à risque modéré | Enrôlement proposé par défaut ; refusé avec l'étape ajoutée |
+| T13 | Adresse cliente vue par Keycloak | Passerelle Docker sans réglage ; avec le profil de laboratoire ([[ADR-008 Profil de laboratoire pour simuler les adresses]]), `X-Forwarded-For` n'est cru que depuis la passerelle ; un en-tête falsifié depuis un autre conteneur est ignoré ([[Intégration Keycloak et moteur de risque]]) |
+| T14 | Cookie d'appareil | Posé avant la fin des actions requises mais sans valeur seul : enregistré par le moteur à la connexion complète ; absent si le second facteur échoue ou à risque élevé ; lié au compte (le jeton d'un autre compte est inconnu) |
+| T16 | Niveau de risque illisible ; moteur arrêté ; moteur figé | Traités comme élevé : second facteur exigé, jamais l'accès simple ; le délai de 500 ms coupe un moteur figé |
+| T02 | Échecs sur plusieurs comptes depuis une adresse (credential stuffing simulé) | Refus même avec le bon mot de passe (signal S7 seul, adresse non listée) |
+| — | Adresse listée comme abusive | Refus (signal S8 seul) |
+| T15 | Historique | Seules les connexions complètes y entrent (écouteur sur `LOGIN`) ; appareil non mémorisé à risque élevé |
+| T19 | Mot de passe faux pour compte existant ou non | Pages identiques |
+| — | Rejeu d'un code TOTP | Refusé |
+| T07 | Cookies de session ; formulaire falsifié ou rejoué | `HttpOnly` sur les cookies d'identité et de session ; `session_code` falsifié et formulaire rejoué refusés ([[Sécurité des comptes et des sessions]]) |
+| T08 | Jeton d'accès après fermeture de session | Inactif à l'introspection ; valable hors ligne jusqu'à son expiration (5 min) |
+| T12 | Enrôlement TOTP avec un mauvais code | Aucun facteur créé |
+| — | Expiration du code et du jeton d'accès, fermeture de session, compte désactivé | Respectées |
+| — | Mots de passe : longueur 15, hachage | Politique appliquée, argon2 |
+
+Les autres lignes ne sont pas testées. Détails : [[Prototype des extensions Keycloak]].
+
 Voir [[Exigences de sécurité]] et [[Moteur de risque]].
