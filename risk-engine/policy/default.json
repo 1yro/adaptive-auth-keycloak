@@ -1,0 +1,16 @@
+{
+  "version": "2026-12-01-h1",
+  "description": "Hypothèses de départ (ADR-004), à évaluer : aucun poids n'est appris sur des données réelles.",
+  "weights": { "S1": 30, "S2": 10, "S3": 25, "S4": 40, "S5": 10, "S6": 5, "S7": 40, "S8": 35, "S9": 10 },
+  "thresholds": { "moderate": 30, "high": 60, "critical": 85 },
+  "windows": { "history_days": 90, "failures_account_minutes": 15, "failures_ip_minutes": 10, "retention_days": 90 },
+  "parameters": {
+    "cold_start_successes": 3,
+    "hour_min_successes": 5,
+    "hour_tolerance": 1,
+    "travel_max_kmh": 900,
+    "travel_min_km": 300,
+    "s6_cap": 25,
+    "velocity_min_accounts": 5
+  }
+}

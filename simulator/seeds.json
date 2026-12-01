@@ -1,0 +1,7 @@
+{
+  "version": "scenarios-v1",
+  "regle": "Les poids et seuils ne se règlent QUE sur les graines de calibration. Les graines d'évaluation ne servent qu'à la campagne finale (phase 10), une fois la politique figée ; toute modification du générateur ou des scénarios change la version et annule les résultats antérieurs.",
+  "developpement": [0],
+  "calibration": [101, 102, 103],
+  "evaluation": [201, 202, 203, 204, 205]
+}

@@ -36,6 +36,18 @@ report $? "PostgreSQL en bonne santé"
 [ "$(health keycloak)" = healthy ]
 report $? "Keycloak en bonne santé"
 
+[ "$(health risk-engine)" = healthy ]
+report $? "Moteur de risque en bonne santé"
+
+docker compose exec -T risk-engine python -c "
+import sys, urllib.error, urllib.request
+try:
+    urllib.request.urlopen('http://127.0.0.1:8000/v1/policy', timeout=3)
+except urllib.error.HTTPError as error:
+    sys.exit(0 if error.code == 401 else 1)
+sys.exit(1)" </dev/null
+report $? "Moteur de risque : requête sans jeton refusée (401)"
+
 discovery=$(curl -fsS --max-time 10 "$base/realms/master/.well-known/openid-configuration")
 grep -q "\"issuer\":\"$base/realms/master\"" <<<"$discovery"
 report $? "Découverte OIDC accessible, émetteur attendu"
@@ -77,9 +89,9 @@ report $? "Mot de passe erroné refusé"
 report $? "Rôles applicatifs sans privilèges d'administration"
 
 published=$(docker inspect -f '{{range $port, $b := .NetworkSettings.Ports}}{{range $b}}{{.HostIp}}>{{$port}} {{end}}{{end}}' \
-  "$(docker compose ps -q keycloak)" "$(docker compose ps -q postgres)" | tr -s ' \n' ' ')
+  "$(docker compose ps -q keycloak)" "$(docker compose ps -q postgres)" "$(docker compose ps -q risk-engine)" | tr -s ' \n' ' ')
 [ "${published% }" = "127.0.0.1>8080/tcp" ]
-report $? "Seul le port HTTP de Keycloak est publié, sur 127.0.0.1"
+report $? "Seul le port HTTP de Keycloak est publié, sur 127.0.0.1 (ni PostgreSQL, ni le moteur)"
 
 git check-ignore -q .env && ! git ls-files --error-unmatch .env >/dev/null 2>&1
 report $? ".env ignoré par Git et non suivi"

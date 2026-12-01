@@ -1,0 +1,23 @@
+# Profil de LABORATOIRE (simulations) : à ajouter au Compose de base, jamais en production.
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.lab.yml   (déjà dans .env.example)
+#
+# Keycloak reçoit les requêtes du poste par la passerelle Docker : sans ceci, toutes les
+# connexions semblent venir de la même adresse. Ici, l'en-tête X-Forwarded-For n'est cru que
+# lorsqu'il vient de cette passerelle, ce qui permet au simulateur de choisir l'adresse source.
+# C'est sans danger uniquement parce que le port est lié à 127.0.0.1 : toute personne qui peut
+# joindre Keycloak sur le poste peut alors falsifier son adresse (voir T13).
+#
+# En production, un reverse proxy de confiance écrase l'en-tête et seule son adresse est listée
+# dans KC_PROXY_TRUSTED_ADDRESSES (par défaut, toutes les adresses sont crues).
+services:
+  keycloak:
+    environment:
+      KC_PROXY_HEADERS: xforwarded
+      KC_PROXY_TRUSTED_ADDRESSES: 172.29.250.1
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.250.0/24
+          gateway: 172.29.250.1

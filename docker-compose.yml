@@ -21,9 +21,20 @@ services:
     restart: unless-stopped
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
-    command: start-dev # développement local uniquement (HTTP, pas de build optimisé)
+    # Image officielle épinglée dans keycloak/Dockerfile, plus les extensions du projet.
+    build:
+      context: ./keycloak
+    image: adaptive-auth/keycloak:dev
+    command: ["start-dev", "--import-realm"] # développement local uniquement (HTTP)
+    volumes:
+      - ./keycloak/realm:/opt/keycloak/data/import:ro
     environment:
+      # Substitués dans le realm importé (${...}) ; jamais écrits dans le fichier versionné.
+      ALICE_PASSWORD: ${ALICE_PASSWORD:?lancer scripts/init_env.py}
+      ALICE_TOTP_SECRET: ${ALICE_TOTP_SECRET:?lancer scripts/init_env.py}
+      BOB_PASSWORD: ${BOB_PASSWORD:?lancer scripts/init_env.py}
+      CAROL_PASSWORD: ${CAROL_PASSWORD:?lancer scripts/init_env.py}
+      DEMO_CLIENT_SECRET: ${DEMO_CLIENT_SECRET:?lancer scripts/init_env.py}
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
       KC_DB_USERNAME: keycloak
@@ -31,6 +42,10 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?lancer scripts/init_env.py}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?lancer scripts/init_env.py}
       KC_HEALTH_ENABLED: "true"
+      # Appel du moteur de risque par les extensions (réseau interne uniquement). Le jeton n'est
+      # jamais enregistré dans la configuration des flux.
+      RISK_ENGINE_URL: http://risk-engine:8000
+      RISK_SERVICE_TOKEN: ${RISK_SERVICE_TOKEN:?lancer scripts/init_env.py}
     ports:
       - "127.0.0.1:${KEYCLOAK_PORT:-8080}:8080"
     depends_on:
@@ -51,6 +66,34 @@ services:
       retries: 30
       start_period: 60s
     mem_limit: 1g
+    restart: unless-stopped
+
+  risk-engine:
+    build:
+      context: ./risk-engine
+    image: adaptive-auth/risk-engine:dev
+    environment:
+      RISK_DATABASE_URL: postgresql://risk:${RISK_DB_PASSWORD:?lancer scripts/init_env.py}@postgres:5432/risk
+      RISK_SERVICE_TOKEN: ${RISK_SERVICE_TOKEN:?lancer scripts/init_env.py}
+      RISK_PSEUDONYM_KEY: ${RISK_PSEUDONYM_KEY:?lancer scripts/init_env.py}
+    # Aucun port publié : seul Keycloak, sur le réseau interne, appellera ce service.
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 192m
     restart: unless-stopped
 
 volumes:

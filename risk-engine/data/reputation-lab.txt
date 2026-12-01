@@ -1,0 +1,5 @@
+# Réputation d'IP : liste SYNTHÉTIQUE pour le laboratoire (plages de documentation RFC 5737
+# et plages privées du simulateur : Keycloak n'exige pas HTTPS pour les adresses privées).
+# Aucune réputation réelle n'est utilisée dans ce projet.
+203.0.113.128/25
+10.30.128.0/17

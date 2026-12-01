@@ -1,0 +1,35 @@
+{
+  "version": "2026-12-01-c1",
+  "description": "Politique calibrée sur les graines 101 à 103 (voir docs/05-TESTS/Pré-enregistrement de la campagne.md), essai 91 sur 106. Les poids restent des hypothèses réglées sur des données synthétiques.",
+  "weights": {
+    "S1": 30,
+    "S2": 10,
+    "S3": 13,
+    "S4": 0,
+    "S5": 10,
+    "S6": 3,
+    "S7": 40,
+    "S8": 35,
+    "S9": 0
+  },
+  "thresholds": {
+    "moderate": 40,
+    "high": 60,
+    "critical": 75
+  },
+  "windows": {
+    "history_days": 90,
+    "failures_account_minutes": 15,
+    "failures_ip_minutes": 10,
+    "retention_days": 90
+  },
+  "parameters": {
+    "cold_start_successes": 3,
+    "hour_min_successes": 5,
+    "hour_tolerance": 1,
+    "travel_max_kmh": 900,
+    "travel_min_km": 300,
+    "s6_cap": 25,
+    "velocity_min_accounts": 5
+  }
+}

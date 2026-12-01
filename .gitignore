@@ -14,3 +14,7 @@ CLAUDE.local.md
 # Builds
 .venv/
 target/
+
+# Jeux de données et sorties du simulateur (régénérables à partir de la graine)
+simulator/out/
+datasets/
