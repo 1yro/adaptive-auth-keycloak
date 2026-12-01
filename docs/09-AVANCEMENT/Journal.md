@@ -70,3 +70,10 @@
 - Constat : la calibration a trouvé un plateau et un seuil posé pile sur S1 + S2 ; la sensibilité le montre. Ma première lecture (marge due à S4) était fausse et a été corrigée après un diagnostic sur la graine de calibration.
 - Non vérifié : tout hors synthétique ; coût réel d'une sollicitation ; plusieurs graines rejouées en réel.
 
+## 2026-12-02 — Démonstration (phase 11)
+
+- Fait : `scripts/demo.py`, six scènes sur la pile réelle (contexte familier, nouvel appareil, mot de passe volé, bourrage, moteur arrêté, cookie volé) ; note [[Démonstration]].
+- Vérifié : trois exécutions ; la 3e (script final) conforme, code de sortie 0.
+- Anomalie : à la 1re exécution, scène 6 en repli (Keycloak n'a pas joint le moteur juste après son redémarrage) ; non reproduite, cause non établie ; l'hypothèse d'un cache DNS est écartée par mesure.
+- Non fait : application web (F-03), répétition sur une autre machine.
+

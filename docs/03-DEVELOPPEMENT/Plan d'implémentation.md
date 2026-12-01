@@ -13,7 +13,7 @@ Une phase se termine quand son critère de sortie est **exécuté et constaté**
 | 8 | Intégration | Quatre niveaux démontrés ; panne du moteur => MFA | Fait (2026-12-01), voir [[Intégration Keycloak et moteur de risque]] |
 | 9 | Simulation | Jeux reproductibles par graine, scénarios A, B, C | Fait (2026-12-01), voir [[Scénarios et jeux de données]] |
 | 10 | Évaluation | Mesures dans [[Résultats]] avec configuration et commit | Faite le 2026-12-02 ; commit à faire |
-| 11 | Rapport et soutenance | Démonstration répétée sur une autre machine | — |
+| 11 | Rapport et soutenance | Démonstration répétée sur une autre machine | En cours : démonstration scriptée faite ([[Démonstration]]) ; rapport et reproduction à faire |
 
 ## Priorités
 

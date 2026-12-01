@@ -4,7 +4,7 @@ Dernière mise à jour : 2026-12-02. Détails : [[Index]].
 
 ## Objectif actuel
 
-Phase 11 : rapport et soutenance. Phases 1 à 10 terminées (campagne d'évaluation faite, résultats dans [[Résultats]]). Voir [[Plan d'implémentation]] et [[Protocole d'évaluation]].
+Phase 11 : rapport et soutenance. Phases 1 à 10 terminées (campagne d'évaluation faite, résultats dans [[Résultats]]). Démonstration scriptée prête : [[Démonstration]]. Voir [[Plan d'implémentation]] et [[Protocole d'évaluation]].
 
 ## Architecture retenue (acceptée, exécutée de bout en bout)
 
@@ -58,4 +58,4 @@ Acceptées le 2026-12-01 (ADR-001 à 008) :
 
 ## Prochaine action concrète
 
-Phase 11 : (1) ancrer la campagne par un commit (non fait, demander) ; (2) plan du rapport et de la soutenance : problème, architecture, modèle de menaces, méthode, résultats négatifs inclus ; (3) démonstration répétée (connexion normale, nouvel appareil, attaque, moteur arrêté) ; (4) vérifier la reproduction sur une autre machine ; (5) option : F-12 explication visible, F-03 application de démonstration, WebAuthn.
+Phase 11 : (1) plan du rapport et de la soutenance : problème, architecture, modèle de menaces, méthode, résultats négatifs inclus ; (2) répéter la démonstration (`python3 scripts/demo.py --pause`) et revérifier l'anomalie de la scène 6 vue une fois ; (3) vérifier la reproduction sur une autre machine ; (4) option : F-12 explication visible, F-03 application de démonstration, WebAuthn.
